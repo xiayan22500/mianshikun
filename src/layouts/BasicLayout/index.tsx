@@ -12,7 +12,10 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import GlobalFooter from "@/src/components/GlobalFooter";
 import "./index.css";
-import menu from "@/config/menu";
+import menus from "@/config/menu";
+import { useSelector } from "react-redux";
+import { RootState } from "@/src/stores/index";
+import getAccessibleMenus from "@/src/access/menuAccess";
 
 const SearchInput = () => {
   const { token } = theme.useToken();
@@ -53,6 +56,7 @@ interface Props {
  * @constructor
  */
 export default function BasicLayout({ children }: Props) {
+  const loginUser = useSelector((state: RootState) => state.loginUser);
   const pathname = usePathname();
   return (
     <div
@@ -77,9 +81,9 @@ export default function BasicLayout({ children }: Props) {
           pathname,
         }}
         avatarProps={{
-          src: "https://gw.alipayobjects.com/zos/antfincdn/efFD%24IOql2/weixintupian_20170331104822.jpg",
+          src: loginUser.userAvatar || "/assets/loog.png",
           size: "small",
-          title: "xiayan",
+          title: loginUser.userName || "坤坤",
           render: (props, dom) => {
             return (
               <Dropdown
@@ -102,7 +106,22 @@ export default function BasicLayout({ children }: Props) {
           if (props.isMobile) return [];
           return [
             <SearchInput key="search" />,
-            <GithubFilled key="GithubFilled" />,
+            <a
+              key="GiteeLink"
+              href="https://gitee.com/chen22500/mianshikun"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Gitee 仓库"
+              style={{ display: "inline-flex", alignItems: "center" }}
+            >
+              <img
+                src="https://gitee.com/favicon.ico"
+                alt="Gitee"
+                width={20}
+                height={20}
+                style={{ display: "block" }}
+              />
+            </a>,
           ];
         }}
         headerTitleRender={(logo, title, _) => {
@@ -114,7 +133,7 @@ export default function BasicLayout({ children }: Props) {
           );
         }}
         menuDataRender={() => {
-          return menu;
+          return getAccessibleMenus(loginUser, menus);
         }}
         footerRender={(props) => {
           return <GlobalFooter />;

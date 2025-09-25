@@ -41,7 +41,9 @@ export async function uploadFileUsingPost(
       ...params,
     },
     data: formData,
-    requestType: "form",
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
     ...(options || {}),
   });
 }
