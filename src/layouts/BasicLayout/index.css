@@ -4,3 +4,66 @@
 .ant-pro-layout-top {
     height: 100%;
 }
+
+.mk-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: transparent !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    transition: background 220ms ease, box-shadow 220ms ease, backdrop-filter 220ms ease;
+}
+
+.mk-header.mk-header--solid {
+    background: rgba(255, 255, 255, 0.72) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* 让 header 的内层也透明/磨砂（antd-pro 内部结构会有容器背景） */
+.mk-header :global(.ant-pro-global-header),
+.mk-header :global(.ant-layout-header) {
+    background: transparent !important;
+}
+
+/* 右侧 action 区按钮体系 */
+.mk-header .mk-header__link {
+    color: rgba(15, 23, 42, 0.72);
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 10px;
+    transition: color 200ms ease, background 200ms ease;
+}
+
+.mk-header .mk-header__link:hover {
+    color: rgba(15, 23, 42, 0.92);
+    background: rgba(15, 23, 42, 0.05);
+}
+
+.mk-header .mk-header__cta {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1677ff 0%, #4096ff 55%, #722ed1 120%);
+    box-shadow: 0 10px 24px rgba(22, 119, 255, 0.28);
+    transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.mk-header .mk-header__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(22, 119, 255, 0.34);
+    filter: brightness(1.02);
+}
+
+.mk-header .mk-header__cta:active {
+    transform: translateY(0px);
+}

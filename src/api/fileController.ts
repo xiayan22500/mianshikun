@@ -8,7 +8,7 @@ export async function uploadFileUsingPost(
   params: API.uploadFileUsingPOSTParams,
   body: {},
   file?: File,
-  options?: { [key: string]: any },
+  options?: { [key: string]: any }
 ) {
   const formData = new FormData();
 
@@ -26,7 +26,7 @@ export async function uploadFileUsingPost(
         } else {
           formData.append(
             ele,
-            new Blob([JSON.stringify(item)], { type: "application/json" }),
+            new Blob([JSON.stringify(item)], { type: "application/json" })
           );
         }
       } else {
@@ -41,9 +41,6 @@ export async function uploadFileUsingPost(
       ...params,
     },
     data: formData,
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
     ...(options || {}),
   });
 }

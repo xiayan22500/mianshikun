@@ -1,0 +1,40 @@
+/* 评论管理页面样式 */
+.comment-admin-page {
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+}
+
+.comment-content-cell {
+  max-width: 300px;
+  word-break: break-word;
+}
+
+.comment-stats {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.comment-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.comment-time-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .comment-admin-page {
+    padding: 16px;
+  }
+  
+  .comment-content-cell {
+    max-width: 200px;
+  }
+}

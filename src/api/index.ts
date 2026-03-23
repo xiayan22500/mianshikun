@@ -10,7 +10,15 @@ import * as postThumbController from "./postThumbController";
 import * as questionController from "./questionController";
 import * as questionBankController from "./questionBankController";
 import * as questionBankQuestionController from "./questionBankQuestionController";
+import * as questionMarkController from "./questionMarkController";
+import * as quizController from "./quizController";
+import * as testSaTokenLoginController from "./testSaTokenLoginController";
 import * as userController from "./userController";
+import * as questionCommentController from "./questionCommentController";
+import * as userRecentPracticeController from "./userRecentPracticeController";
+import * as userStudyStatsController from "./userStudyStatsController";
+import * as userDailyActivityController from "./userDailyActivityController";
+import * as questionRecommendationController from "./questionRecommendationController";
 export default {
   wxMpController,
   fileController,
@@ -20,5 +28,13 @@ export default {
   questionController,
   questionBankController,
   questionBankQuestionController,
+  questionMarkController,
+  quizController,
+  testSaTokenLoginController,
   userController,
+  questionCommentController,
+  userRecentPracticeController,
+  userStudyStatsController,
+  userDailyActivityController,
+  questionRecommendationController,
 };

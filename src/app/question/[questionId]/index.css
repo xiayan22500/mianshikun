@@ -1,0 +1,45 @@
+#questionPage {
+    width: 100%;
+}
+
+.question-detail-layout {
+    display: flex;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.question-main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 评论区域样式 */
+.question-main-content .comment-list {
+    margin-top: 24px;
+}
+
+.question-sidebar {
+    width: 300px;
+    flex-shrink: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .question-detail-layout {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .question-sidebar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .question-detail-layout {
+        padding: 0 8px;
+        gap: 12px;
+    }
+}

@@ -1,0 +1,112 @@
+.user-profile-radar-card {
+  height: 100%;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.user-profile-radar-card .card-title {
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.user-profile-radar-card .card-title .anticon {
+  margin-right: 8px;
+  color: #1677ff;
+}
+
+.profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 技术等级 */
+.tech-level-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.level-icon {
+  font-size: 24px;
+}
+
+.level-tag {
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-weight: 500;
+}
+
+/* 雷达图 */
+.radar-chart-wrapper {
+  width: 100%;
+  min-height: 200px;
+}
+
+/* 核心指标 */
+.profile-stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.profile-stats .stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.profile-stats .stat-value {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1677ff;
+}
+
+.profile-stats .stat-label {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+/* 推荐题库 */
+.recommended-section {
+  padding-top: 8px;
+}
+
+.recommended-section .section-title {
+  font-size: 13px;
+  color: #595959;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recommended-section .section-title .anticon {
+  color: #fa8c16;
+}
+
+.recommended-section .bank-tag {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.recommended-section .bank-tag:hover {
+  transform: scale(1.05);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .profile-stats .stat-value {
+    font-size: 18px;
+  }
+  
+  .radar-chart-wrapper {
+    min-height: 180px;
+  }
+}

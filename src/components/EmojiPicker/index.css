@@ -1,0 +1,91 @@
+.emoji-picker-button {
+  color: #666;
+  border: none;
+  padding: 4px 8px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.emoji-picker-button:hover {
+  color: #1890ff;
+  background-color: #f0f8ff;
+}
+
+.emoji-picker-button:disabled {
+  color: #ccc;
+  background-color: transparent;
+}
+
+.emoji-picker-container {
+  padding: 0;
+  margin: 0;
+}
+
+.emoji-picker-container .EmojiPickerReact {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 自定义emoji picker样式 */
+.emoji-picker-container .EmojiPickerReact .epr-emoji-category-label {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+}
+
+.emoji-picker-container .EmojiPickerReact .epr-emoji {
+  font-size: 20px;
+  transition: transform 0.2s ease;
+}
+
+.emoji-picker-container .EmojiPickerReact .epr-emoji:hover {
+  transform: scale(1.2);
+}
+
+.emoji-picker-container .EmojiPickerReact .epr-search {
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.emoji-picker-container .EmojiPickerReact .epr-search:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.emoji-picker-container .EmojiPickerReact .epr-category-nav {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.emoji-picker-container .EmojiPickerReact .epr-category-nav button {
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #666;
+  transition: all 0.2s ease;
+}
+
+.emoji-picker-container .EmojiPickerReact .epr-category-nav button:hover {
+  background-color: #f5f5f5;
+  color: #1890ff;
+}
+
+.emoji-picker-container .EmojiPickerReact .epr-category-nav button.epr-ct-btn-active {
+  background-color: #1890ff;
+  color: white;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .emoji-picker-container .EmojiPickerReact {
+    width: 280px !important;
+    height: 300px !important;
+  }
+  
+  .emoji-picker-container .EmojiPickerReact .epr-emoji {
+    font-size: 18px;
+  }
+}

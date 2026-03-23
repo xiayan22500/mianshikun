@@ -1,0 +1,113 @@
+.bank-question-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border: 1px solid #e1e8ed;
+  border-radius: 12px;
+  margin-top: 24px;
+  gap: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.navigation-left {
+  flex-shrink: 0;
+  min-width: 100px;
+}
+
+.navigation-center {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navigation-right {
+  flex-shrink: 0;
+  min-width: 100px;
+  text-align: right;
+}
+
+.navigation-info {
+  margin: 0;
+}
+
+.navigation-info .ant-typography {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.navigation-title {
+  margin: 0;
+}
+
+.navigation-title .ant-typography {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #262626;
+  max-width: 100%;
+}
+
+.navigation-buttons .ant-btn {
+  min-width: 80px;
+  transition: all 0.3s ease;
+}
+
+.navigation-buttons .ant-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .bank-question-navigation {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+  
+  .navigation-left {
+    order: 1;
+    min-width: auto;
+  }
+  
+  .navigation-center {
+    order: 2;
+    text-align: center;
+  }
+  
+  .navigation-right {
+    order: 3;
+    min-width: auto;
+    text-align: center;
+  }
+  
+  .navigation-buttons .ant-btn {
+    min-width: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bank-question-navigation {
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .navigation-buttons .ant-btn {
+    min-width: 70px;
+    font-size: 12px;
+  }
+  
+  .navigation-title .ant-typography {
+    font-size: 14px;
+  }
+  
+  .navigation-info .ant-typography {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,247 @@
+/* 科技感 Dashboard 样式 */
+.dashboard-container {
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+  padding: 20px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景动画效果 */
+.dashboard-container::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 212, 255, 0.1) 0%,
+    transparent 70%
+  );
+  animation: rotate 30s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 统计卡片样式 */
+.stat-card {
+  background: rgba(26, 31, 58, 0.8) !important;
+  border: 1px solid rgba(0, 212, 255, 0.3) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+  border-color: rgba(0, 212, 255, 0.6) !important;
+}
+
+/* 渐变背景卡片 */
+.gradient-card-1 {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 102, 255, 0.1)) !important;
+}
+
+.gradient-card-2 {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 0, 107, 0.1)) !important;
+}
+
+.gradient-card-3 {
+  background: linear-gradient(135deg, rgba(82, 196, 26, 0.1), rgba(115, 209, 61, 0.1)) !important;
+}
+
+.gradient-card-4 {
+  background: linear-gradient(135deg, rgba(250, 173, 20, 0.1), rgba(255, 136, 0, 0.1)) !important;
+}
+
+/* 统计标题样式 */
+.stat-title {
+  color: #8892b0 !important;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* 统计底部信息 */
+.stat-footer {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.trend-up {
+  color: #52c41a;
+  font-weight: bold;
+}
+
+.trend-down {
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+.trend-text {
+  color: #8892b0;
+  margin-left: 4px;
+}
+
+.response-time {
+  color: #8892b0;
+  font-size: 12px;
+}
+
+/* 图表卡片样式 */
+.chart-card {
+  background: rgba(26, 31, 58, 0.8) !important;
+  border: 1px solid rgba(0, 212, 255, 0.3) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.chart-card .ant-card-head {
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2) !important;
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.chart-title {
+  color: #00d4ff !important;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* 扫光动画效果 */
+.stat-card::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 212, 255, 0.4),
+    transparent
+  );
+  transform: rotate(45deg);
+  transition: all 0.5s;
+}
+
+.stat-card:hover::after {
+  animation: scan 1s ease-in-out;
+}
+
+@keyframes scan {
+  0% {
+    top: -100%;
+    left: -100%;
+  }
+  100% {
+    top: 100%;
+    left: 100%;
+  }
+}
+
+/* 脉冲动画 */
+.stat-card .anticon {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 数字滚动效果 */
+.ant-statistic-content-value {
+  background: linear-gradient(90deg, #00d4ff, #0066ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+/* 进度条样式 */
+.ant-progress-inner {
+  background: rgba(0, 212, 255, 0.1) !important;
+}
+
+/* 标签样式 */
+.ant-tag {
+  border: none;
+  background: rgba(82, 196, 26, 0.2);
+  color: #52c41a;
+}
+
+/* 按钮样式 */
+.ant-btn-primary.ant-btn-background-ghost {
+  border-color: #00d4ff !important;
+  color: #00d4ff !important;
+}
+
+.ant-btn-primary.ant-btn-background-ghost:hover {
+  background: rgba(0, 212, 255, 0.1) !important;
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+/* 加载动画 */
+.ant-spin-dot-item {
+  background-color: #00d4ff !important;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 10px;
+  }
+  
+  .stat-card {
+    margin-bottom: 10px;
+  }
+}
+
+/* 网格背景 */
+.dashboard-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+/* 霓虹灯效果 */
+.chart-card:hover {
+  box-shadow: 
+    0 0 20px rgba(0, 212, 255, 0.5),
+    inset 0 0 20px rgba(0, 212, 255, 0.1);
+}

@@ -29,6 +29,12 @@ const checkAccess = (
       return false;
     }
   }
+  // 如果需要 VIP 权限（VIP 或管理员均可）
+  if (needAccess === ACCESS_ENUM.VIP) {
+    if (loginUserAccess !== ACCESS_ENUM.VIP && loginUserAccess !== ACCESS_ENUM.ADMIN) {
+      return false;
+    }
+  }
   return true;
 };
 export default checkAccess;

@@ -1,0 +1,136 @@
+.question-recommendation-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.empty-recommendations {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.recommendation-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.recommendation-item:hover {
+  background-color: #fafafa;
+  border-radius: 6px;
+  padding: 16px 12px;
+  margin: 0 -12px;
+}
+
+.recommendation-item:last-child {
+  border-bottom: none;
+}
+
+.recommendation-content {
+  width: 100%;
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.question-title {
+  margin: 0;
+  flex: 1;
+  color: #1890ff;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.question-title:hover {
+  color: #40a9ff;
+}
+
+.question-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.algorithm-text {
+  font-size: 12px;
+}
+
+.question-content {
+  margin-bottom: 12px;
+}
+
+.question-description {
+  color: #666;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.question-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recommendation-score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.score-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: #1890ff;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .question-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .question-meta {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .question-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .recommendation-item:hover {
+    padding: 16px 8px;
+    margin: 0 -8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .question-title {
+    font-size: 14px;
+  }
+  
+  .question-description {
+    font-size: 13px;
+  }
+  
+  .recommendation-item {
+    padding: 12px 0;
+  }
+  
+  .recommendation-item:hover {
+    padding: 12px 6px;
+    margin: 0 -6px;
+  }
+}

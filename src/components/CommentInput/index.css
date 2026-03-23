@@ -1,0 +1,51 @@
+.comment-input {
+  margin-bottom: 16px;
+  background: #fafafa;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+}
+
+.comment-input-header {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.comment-input-content {
+  flex: 1;
+}
+
+.comment-textarea {
+  margin-bottom: 12px;
+  border-radius: 8px;
+}
+
+.comment-textarea:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.comment-input-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.comment-input-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .comment-input-header {
+    gap: 8px;
+  }
+  
+  .comment-textarea {
+    font-size: 14px;
+  }
+}

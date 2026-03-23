@@ -1,0 +1,112 @@
+/* VIP引导组件样式 */
+.vip-guide-card {
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 16px 0;
+}
+
+.vip-guide-content {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  gap: 16px;
+}
+
+.vip-guide-icon {
+  font-size: 24px;
+  color: #faad14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: #fff7e6;
+  border-radius: 50%;
+  border: 2px solid #faad14;
+}
+
+.vip-guide-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.vip-guide-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #262626;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.vip-guide-description {
+  font-size: 14px;
+  color: #8c8c8c;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.vip-guide-button {
+  background: linear-gradient(135deg, #faad14 0%, #d48806 100%);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  height: 40px;
+  padding: 0 24px;
+  box-shadow: 0 2px 4px rgba(250, 173, 20, 0.3);
+  transition: all 0.3s ease;
+}
+
+.vip-guide-button:hover {
+  background: linear-gradient(135deg, #d48806 0%, #ad6800 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(250, 173, 20, 0.4);
+}
+
+.vip-guide-button:active {
+  transform: translateY(0);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .vip-guide-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .vip-guide-text {
+    order: 2;
+  }
+  
+  .vip-guide-icon {
+    order: 1;
+  }
+  
+  .vip-guide-button {
+    order: 3;
+    width: 100%;
+  }
+}
+
+/* 暗色主题适配 */
+@media (prefers-color-scheme: dark) {
+  .vip-guide-card {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+    border-color: #404040;
+  }
+  
+  .vip-guide-title {
+    color: #ffffff;
+  }
+  
+  .vip-guide-description {
+    color: #bfbfbf;
+  }
+  
+  .vip-guide-icon {
+    background: #3a2f00;
+    border-color: #faad14;
+  }
+}

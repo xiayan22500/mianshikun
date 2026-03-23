@@ -8,7 +8,7 @@ import store, { AppDispatch } from "@/src/stores";
 import { getLoginUserUsingGet } from "@/src/api/userController";
 import { setLoginUser } from "@/src/stores/loginUser";
 import AccessLayout from "@/src/access/AccessLayout";
-import ACCESS_ENUM from "@/src/access/accessEnum";
+import { ThemeProvider } from "@/src/contexts/ThemeContext";
 
 const InitLayout: React.FC<
   Readonly<{
@@ -21,6 +21,8 @@ const InitLayout: React.FC<
     // 获取用户信息
     const res = await getLoginUserUsingGet();
     if (res.data) {
+      // 保存用户登录状态
+      dispatch(setLoginUser(res.data));
     } else {
       // setTimeout(() => {
       //   const testUser = {
@@ -49,11 +51,13 @@ export default function RootLayout({
       <body>
         <AntdRegistry>
           <Provider store={store}>
-            <InitLayout>
-              <BasicLayout>
-                <AccessLayout>{children}</AccessLayout>
-              </BasicLayout>
-            </InitLayout>
+            <ThemeProvider>
+              <InitLayout>
+                <BasicLayout>
+                  <AccessLayout>{children}</AccessLayout>
+                </BasicLayout>
+              </InitLayout>
+            </ThemeProvider>
           </Provider>
         </AntdRegistry>
       </body>

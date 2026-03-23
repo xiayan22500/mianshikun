@@ -1,0 +1,191 @@
+.question-bank-list {
+  margin-top: 16px;
+}
+
+.question-bank-count {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+/* ==================== 题库卡片样式 ==================== */
+.bank-card {
+  border-radius: 16px !important;
+  border: 1px solid #f0f0f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  overflow: hidden;
+}
+
+.bank-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 12px 32px rgba(22, 119, 255, 0.12) !important;
+  border-color: #1677ff30 !important;
+}
+
+.bank-card .ant-card-body {
+  padding: 16px !important;
+}
+
+/* 卡片封面区域 */
+.bank-card-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 16px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  position: relative;
+}
+
+.bank-avatar {
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 难度标签 */
+.difficulty-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 12px;
+  margin: 0;
+}
+
+/* 卡片内容 */
+.bank-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.bank-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bank-title {
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #0d1b2a !important;
+  line-height: 1.4 !important;
+}
+
+.bank-description {
+  margin: 0 !important;
+  font-size: 13px !important;
+  color: #64748b !important;
+  line-height: 1.5 !important;
+  min-height: 40px;
+}
+
+/* 进度条区域 */
+.bank-progress {
+  margin-top: 8px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.progress-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1677ff;
+}
+
+.bank-progress .ant-progress-inner {
+  border-radius: 4px !important;
+}
+
+.bank-progress .ant-progress-bg {
+  border-radius: 4px !important;
+}
+
+/* 元数据区域 */
+.bank-meta {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.meta-item {
+  font-size: 12px;
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.meta-item .anticon {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 768px) {
+  .bank-card {
+    border-radius: 12px !important;
+  }
+  
+  .bank-card-cover {
+    padding: 20px 12px 12px;
+  }
+  
+  .bank-avatar {
+    width: 56px !important;
+    height: 56px !important;
+  }
+  
+  .bank-title {
+    font-size: 14px !important;
+  }
+  
+  .bank-description {
+    font-size: 12px !important;
+    min-height: 36px;
+  }
+}
+
+/* 暗色主题适配 */
+[data-theme="dark"] .bank-card {
+  background: #1f1f1f !important;
+  border-color: #303030 !important;
+}
+
+[data-theme="dark"] .bank-card:hover {
+  border-color: #1677ff50 !important;
+  box-shadow: 0 12px 32px rgba(22, 119, 255, 0.2) !important;
+}
+
+[data-theme="dark"] .bank-card-cover {
+  background: linear-gradient(135deg, #262626 0%, #1f1f1f 100%);
+}
+
+[data-theme="dark"] .bank-title {
+  color: #f0f0f0 !important;
+}
+
+[data-theme="dark"] .bank-description {
+  color: #8c8c8c !important;
+}
+
+[data-theme="dark"] .bank-meta {
+  border-top-color: #303030;
+}

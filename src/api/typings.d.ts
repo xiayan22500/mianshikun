@@ -11,6 +11,30 @@ declare namespace API {
     message?: string;
   };
 
+  type BaseResponseListInt_ = {
+    code?: number;
+    data?: number[];
+    message?: string;
+  };
+
+  type BaseResponseListQuizVO_ = {
+    code?: number;
+    data?: QuizVO[];
+    message?: string;
+  };
+
+  type BaseResponseListQuestionVO_ = {
+    code?: number;
+    data?: QuestionVO[];
+    message?: string;
+  };
+
+  type BaseResponseListQuestionCommentVO_ = {
+    code?: number;
+    data?: QuestionCommentVO[];
+    message?: string;
+  };
+
   type BaseResponseLoginUserVO_ = {
     code?: number;
     data?: LoginUserVO;
@@ -65,6 +89,12 @@ declare namespace API {
     message?: string;
   };
 
+  type BaseResponsePageQuestionMarkVO_ = {
+    code?: number;
+    data?: PageQuestionMarkVO_;
+    message?: string;
+  };
+
   type BaseResponsePageQuestionVO_ = {
     code?: number;
     data?: PageQuestionVO_;
@@ -101,9 +131,21 @@ declare namespace API {
     message?: string;
   };
 
+  type BaseResponseQuestionMarkVO_ = {
+    code?: number;
+    data?: QuestionMarkVO;
+    message?: string;
+  };
+
   type BaseResponseQuestionVO_ = {
     code?: number;
     data?: QuestionVO;
+    message?: string;
+  };
+
+  type BaseResponseQuizVO_ = {
+    code?: number;
+    data?: QuizVO;
     message?: string;
   };
 
@@ -136,8 +178,48 @@ declare namespace API {
     timestamp?: string;
   };
 
+  type deleteQuestionMarkUsingPOSTParams = {
+    /** questionId */
+    questionId?: number;
+  };
+
   type DeleteRequest = {
     id?: number;
+  };
+
+  type doLoginUsingDELETEParams = {
+    /** password */
+    password?: string;
+    /** username */
+    username?: string;
+  };
+
+  type doLoginUsingGETParams = {
+    /** password */
+    password?: string;
+    /** username */
+    username?: string;
+  };
+
+  type doLoginUsingPATCHParams = {
+    /** password */
+    password?: string;
+    /** username */
+    username?: string;
+  };
+
+  type doLoginUsingPOSTParams = {
+    /** password */
+    password?: string;
+    /** username */
+    username?: string;
+  };
+
+  type doLoginUsingPUTParams = {
+    /** password */
+    password?: string;
+    /** username */
+    username?: string;
   };
 
   type getPostVOByIdUsingGETParams = {
@@ -165,14 +247,29 @@ declare namespace API {
     userId?: number;
   };
 
+  type getQuestionMarkUsingGETParams = {
+    /** questionId */
+    questionId?: number;
+  };
+
   type getQuestionVOByIdUsingGETParams = {
     /** id */
     id?: number;
   };
 
+  type getQuizListByQuestionIdUsingGETParams = {
+    /** questionId */
+    questionId: number;
+  };
+
   type getUserByIdUsingGETParams = {
     /** id */
     id?: number;
+  };
+
+  type getUserSignInRecordUsingGETParams = {
+    /** year */
+    year?: number;
   };
 
   type getUserVOByIdUsingGETParams = {
@@ -281,6 +378,19 @@ declare namespace API {
     orders?: OrderItem[];
     pages?: number;
     records?: QuestionBankVO[];
+    searchCount?: boolean;
+    size?: number;
+    total?: number;
+  };
+
+  type PageQuestionMarkVO_ = {
+    countId?: string;
+    current?: number;
+    maxLimit?: number;
+    optimizeCountSql?: boolean;
+    orders?: OrderItem[];
+    pages?: number;
+    records?: QuestionMarkVO[];
     searchCount?: boolean;
     size?: number;
     total?: number;
@@ -410,6 +520,7 @@ declare namespace API {
     answer?: string;
     content?: string;
     createTime?: string;
+    difficulty?: string;
     editTime?: string;
     id?: number;
     isDelete?: number;
@@ -417,13 +528,17 @@ declare namespace API {
     title?: string;
     updateTime?: string;
     userId?: number;
+    questionBankIds?: number[];
   };
 
   type QuestionAddRequest = {
     answer?: string;
     content?: string;
+    difficulty?: string;
+    isVip?: number;
     tags?: string[];
     title?: string;
+    questionBankIds?: number[];
   };
 
   type QuestionBank = {
@@ -469,7 +584,6 @@ declare namespace API {
   type QuestionBankQuestion = {
     createTime?: string;
     id?: number;
-    isDelete?: number;
     questionBankId?: number;
     questionId?: number;
     updateTime?: string;
@@ -479,6 +593,16 @@ declare namespace API {
   type QuestionBankQuestionAddRequest = {
     questionBankId?: number;
     questionId?: number;
+  };
+
+  type QuestionBankQuestionBatchAddRequest = {
+    questionBankId?: number;
+    questionIdList?: number[];
+  };
+
+  type QuestionBankQuestionBatchRemoveRequest = {
+    questionBankId?: number;
+    questionIdList?: number[];
   };
 
   type QuestionBankQuestionQueryRequest = {
@@ -505,13 +629,11 @@ declare namespace API {
   };
 
   type QuestionBankQuestionVO = {
-    content?: string;
     createTime?: string;
     id?: number;
     questionBankId?: number;
     questionId?: number;
     tagList?: string[];
-    title?: string;
     updateTime?: string;
     user?: UserVO;
     userId?: number;
@@ -529,11 +651,15 @@ declare namespace API {
     description?: string;
     id?: number;
     picture?: string;
-    questionPage?: PageQuestion_;
+    questionPage?: PageQuestionVO_;
     title?: string;
     updateTime?: string;
     user?: UserVO;
     userId?: number;
+  };
+
+  type QuestionBatchDeleteRequest = {
+    questionIdList?: number[];
   };
 
   type QuestionEditRequest = {
@@ -544,11 +670,37 @@ declare namespace API {
     title?: string;
   };
 
+  type QuestionMarkAddRequest = {
+    markType?: string;
+    questionId?: number;
+  };
+
+  type QuestionMarkQueryRequest = {
+    current?: number;
+    id?: number;
+    markType?: string;
+    pageSize?: number;
+    questionId?: number;
+    sortField?: string;
+    sortOrder?: string;
+    userId?: number;
+  };
+
+  type QuestionMarkVO = {
+    createTime?: string;
+    id?: number;
+    markType?: string;
+    questionId?: number;
+    userId?: number;
+  };
+
   type QuestionQueryRequest = {
     answer?: string;
     content?: string;
     current?: number;
+    difficulty?: string;
     id?: number;
+    markType?: string;
     notId?: number;
     pageSize?: number;
     questionBankId?: number;
@@ -563,21 +715,102 @@ declare namespace API {
   type QuestionUpdateRequest = {
     answer?: string;
     content?: string;
+    difficulty?: string;
     id?: number;
+    isVip?: number;
     tags?: string[];
     title?: string;
+    questionBankIds?: number[];
   };
 
   type QuestionVO = {
     answer?: string;
     content?: string;
     createTime?: string;
+    difficulty?: string;
     id?: number;
+    isFavorited?: boolean;
+    isVip?: number;
+    markType?: string;
     tagList?: string[];
     title?: string;
     updateTime?: string;
     user?: UserVO;
     userId?: number;
+    viewCount?: number;
+    questionBankIds?: number[];
+  };
+
+  type QuestionFavoriteVO = {
+    id?: number;
+    questionId?: number;
+    userId?: number;
+    createTime?: string;
+    question?: QuestionVO;
+  };
+
+  type QuestionCommentVO = {
+    id?: number;
+    questionId?: number;
+    questionTitle?: string;
+    user?: UserVO;
+    content?: string;
+    parentId?: number;
+    likeCount?: number;
+    collectCount?: number;
+    replyCount?: number;
+    isLiked?: boolean;
+    isCollected?: boolean;
+    createTime?: string;
+    updateTime?: string;
+    children?: QuestionCommentVO[];
+  };
+
+  type CommentAddRequest = {
+    questionId?: number;
+    content?: string;
+    parentId?: number;
+  };
+
+  type CommentQueryRequest = {
+    current?: number;
+    pageSize?: number;
+    questionId?: number;
+    userId?: number;
+    parentId?: number;
+    sortField?: string;
+    sortOrder?: string;
+  };
+
+  type BaseResponsePageQuestionCommentVO_ = {
+    code?: number;
+    data?: PageQuestionCommentVO_;
+    message?: string;
+  };
+
+  type PageQuestionCommentVO_ = {
+    records?: QuestionCommentVO[];
+    total?: number;
+    size?: number;
+    current?: number;
+    pages?: number;
+  };
+
+  type QuizAnswerRequest = {
+    answerTime?: number;
+    quizId?: number;
+    userAnswer?: number;
+  };
+
+  type QuizVO = {
+    correctAnswer?: number;
+    createTime?: string;
+    difficulty?: string;
+    explanation?: string;
+    id?: number;
+    options?: string[];
+    questionId?: number;
+    title?: string;
   };
 
   type uploadFileUsingPOSTParams = {
@@ -598,6 +831,9 @@ declare namespace API {
     userPassword?: string;
     userProfile?: string;
     userRole?: string;
+    vipExpireTime?: string;
+    vipNo?: string;
+    vipRedeemCode?: string;
   };
 
   type UserAddRequest = {
@@ -640,6 +876,8 @@ declare namespace API {
     userAvatar?: string;
     userName?: string;
     userProfile?: string;
+    github?: string;
+    gitee?: string;
   };
 
   type UserUpdateRequest = {
@@ -648,6 +886,7 @@ declare namespace API {
     userName?: string;
     userProfile?: string;
     userRole?: string;
+    userPassword?: string;
   };
 
   type UserVO = {
@@ -657,5 +896,254 @@ declare namespace API {
     userName?: string;
     userProfile?: string;
     userRole?: string;
+    vipExpireTime?: string;
+    vipNo?: string;
+    github?: string;
+    gitee?: string;
+  };
+
+  // 用户最近练习记录相关类型定义
+  type UserRecentPracticeAddRequest = {
+    questionId?: number;
+    userId?: number;
+  };
+
+  type UserRecentPracticeQueryRequest = {
+    current?: number;
+    pageSize?: number;
+    userId?: number;
+    questionId?: number;
+  };
+
+  type UserRecentPractice = {
+    id?: number;
+    userId?: number;
+    questionId?: number;
+    viewTime?: string;
+    createTime?: string;
+    updateTime?: string;
+    isDelete?: number;
+  };
+
+  type UserRecentPracticeVO = {
+    id?: number;
+    userId?: number;
+    questionId?: number;
+    viewTime?: string;
+    createTime?: string;
+    updateTime?: string;
+    question?: QuestionVO;
+    user?: UserVO;
+  };
+
+  type BaseResponsePageUserRecentPracticeVO_ = {
+    code?: number;
+    data?: PageUserRecentPracticeVO_;
+    message?: string;
+  };
+
+  type PageUserRecentPracticeVO_ = {
+    current?: number;
+    pageSize?: number;
+    records?: UserRecentPracticeVO[];
+    total?: number;
+  };
+
+  // 用户学习统计相关类型定义
+  type UserStudyStatsVO = {
+    totalQuestions?: number;
+    masteredQuestions?: number;
+    laterQuestions?: number;
+    notMasteredQuestions?: number;
+  };
+
+  type BaseResponseUserStudyStatsVO_ = {
+    code?: number;
+    data?: UserStudyStatsVO;
+    message?: string;
+  };
+
+  // 用户每日活动相关类型定义
+type DailyActivityVO = {
+  date?: string;
+  count?: number;
+};
+
+type QuestionRecommendationVO = {
+  questionId?: number;
+  title?: string;
+  content?: string;
+  tags?: string;
+  difficulty?: string;
+  isVip?: number;
+  viewCount?: number;
+  score?: number;
+  reason?: string;
+  algorithm?: string;
+  createTime?: string;
+};
+
+  type BaseResponseDailyActivityVO_ = {
+    code?: number;
+    data?: DailyActivityVO[];
+    message?: string;
+  };
+
+  type MockInterviewChatRequest = {
+    id?: number;
+    message?: string;
+  };
+
+  type BaseResponseMockInterview_ = {
+    code?: number;
+    data?: MockInterview;
+    message?: string;
+  };
+
+  type MockInterview = {
+    id?: number;
+    userId?: number;
+    jobPosition?: string;
+    workExperience?: string;
+    resumeUrl?: string;
+    resumeContent?: string;
+    messages?: string;
+    result?: string;
+    status?: number;
+    /** 面试类型：position-按岗位，bank-按题库 */
+    interviewType?: string;
+    /** 题库名称（按题库面试时使用） */
+    questionBank?: string;
+    createTime?: string;
+    updateTime?: string;
+  };
+
+  type BaseResponsePageMockInterview_ = {
+    code?: number;
+    data?: PageMockInterview_;
+    message?: string;
+  };
+
+  type PageMockInterview_ = {
+    current?: number;
+    pageSize?: number;
+    records?: MockInterview[];
+    total?: number;
+  };
+
+  type ApiConfig = {
+    id?: number;
+    name?: string;
+    url?: string;
+    apiKey?: string;
+    model?: string;
+    maxTokens?: number;
+    temperature?: number;
+    status?: number;
+    totalUsage?: number;
+    totalTokens?: number;
+    createTime?: string;
+    updateTime?: string;
+    isDelete?: number;
+  };
+
+  type ApiConfigAddRequest = {
+    name?: string;
+    url?: string;
+    apiKey?: string;
+    model?: string;
+    maxTokens?: number;
+    temperature?: number;
+    status?: number;
+  };
+
+  type ApiConfigUpdateRequest = {
+    id?: number;
+    name?: string;
+    url?: string;
+    apiKey?: string;
+    model?: string;
+    maxTokens?: number;
+    temperature?: number;
+    status?: number;
+  };
+
+  type ApiConfigQueryRequest = {
+    current?: number;
+    pageSize?: number;
+    sortField?: string;
+    sortOrder?: string;
+    id?: number;
+    name?: string;
+    model?: string;
+    status?: number;
+  };
+
+  type BaseResponseApiConfig_ = {
+    code?: number;
+    data?: ApiConfig;
+    message?: string;
+  };
+
+  type BaseResponsePageApiConfig_ = {
+    code?: number;
+    data?: PageApiConfig_;
+    message?: string;
+  };
+
+  type PageApiConfig_ = {
+    current?: number;
+    pages?: number;
+    records?: ApiConfig[];
+    size?: number;
+    total?: number;
+  };
+
+  type ApiStatsVO = {
+    totalCalls?: number;
+    totalTokens?: number;
+    activeConfigs?: number;
+    totalConfigs?: number;
+    avgResponseTime?: number;
+    successRate?: number;
+    /** 调用次数日环比变化（百分比） */
+    callsChangeRate?: number;
+    /** Token消耗日环比变化（百分比） */
+    tokensChangeRate?: number;
+    modelUsageList?: ModelUsageVO[];
+    dailyStatsList?: DailyStatsVO[];
+    configRankList?: ConfigRankVO[];
+  };
+
+  type ModelUsageVO = {
+    modelName?: string;
+    usageCount?: number;
+    percentage?: number;
+  };
+
+  type DailyStatsVO = {
+    date?: string;
+    calls?: number;
+    tokens?: number;
+  };
+
+  type ConfigRankVO = {
+    configName?: string;
+    model?: string;
+    totalUsage?: number;
+    totalTokens?: number;
+    status?: number;
+  };
+
+  type BaseResponseApiStatsVO_ = {
+    code?: number;
+    data?: ApiStatsVO;
+    message?: string;
+  };
+
+  type BaseResponseApiConfigVO_ = {
+    code?: number;
+    data?: ApiConfigVO;
+    message?: string;
   };
 }

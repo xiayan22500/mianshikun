@@ -1,0 +1,144 @@
+.comment-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+}
+
+.comment-item-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.comment-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.comment-username {
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+
+
+.comment-time {
+  font-size: 12px;
+  color: #999;
+}
+
+.comment-more {
+  color: #999;
+  padding: 4px;
+}
+
+.comment-content {
+  margin-left: 52px;
+  line-height: 1.6;
+  color: #333;
+  font-size: 14px;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.comment-content span {
+  display: inline;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.comment-actions {
+  margin-left: 52px;
+  margin-top: 12px;
+  display: flex;
+  gap: 16px;
+}
+
+.comment-action {
+  color: #666;
+  padding: 4px 8px;
+  height: auto;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.comment-action:hover {
+  color: #1890ff;
+  background-color: #f0f8ff;
+}
+
+.comment-action.liked {
+  color: #1890ff;
+}
+
+.comment-action.collected {
+  color: #faad14;
+}
+
+.comment-children {
+  margin-left: 52px;
+  margin-top: 16px;
+  padding-left: 16px;
+  border-left: 2px solid #f0f0f0;
+}
+
+.comment-children .comment-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.comment-children .comment-item:last-child {
+  border-bottom: none;
+}
+
+.comment-children .comment-content {
+  margin-left: 0;
+}
+
+.comment-children .comment-actions {
+  margin-left: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .comment-item-header {
+    gap: 8px;
+  }
+  
+  .comment-content,
+  .comment-actions {
+    margin-left: 48px;
+  }
+  
+  .comment-children {
+    margin-left: 48px;
+  }
+  
+  .comment-children .comment-content,
+  .comment-children .comment-actions {
+    margin-left: 0;
+  }
+  
+  .comment-actions {
+    gap: 12px;
+  }
+  
+  .comment-action {
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+}

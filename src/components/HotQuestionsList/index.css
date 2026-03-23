@@ -1,0 +1,285 @@
+/* ==================== 热门题目榜卡片 ==================== */
+.hot-questions-card {
+  border-radius: 16px !important;
+  border: none !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+  overflow: hidden;
+}
+
+.hot-questions-card .ant-card-head {
+  border-bottom: none !important;
+  padding: 20px 20px 12px !important;
+  background: linear-gradient(135deg, #fff5f5 0%, #fff0f6 50%, #f0f5ff 100%);
+}
+
+.hot-questions-card .ant-card-body {
+  padding: 0 16px 16px !important;
+}
+
+/* 标题区域 */
+.hot-questions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.hot-questions-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: #0d1b2a;
+  font-size: 16px;
+}
+
+.title-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #ff6b35, #ff4757);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+}
+
+.hot-questions-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: rgba(22, 119, 255, 0.1);
+  color: #1677ff;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 12px;
+}
+
+/* 列表项 */
+.hot-question-item {
+  padding: 14px 4px !important;
+  border-bottom: 1px solid #f5f5f5 !important;
+  transition: all 0.2s ease;
+}
+
+.hot-question-item:last-child {
+  border-bottom: none !important;
+}
+
+.hot-question-item:hover {
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.hot-question-item.top-3 {
+  background: linear-gradient(90deg, rgba(255, 107, 53, 0.03) 0%, transparent 100%);
+}
+
+.hot-question-item.top-3:hover {
+  background: linear-gradient(90deg, rgba(255, 107, 53, 0.06) 0%, transparent 100%);
+}
+
+.hot-question-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+
+/* 排名区域 */
+.hot-question-rank {
+  flex-shrink: 0;
+  width: 32px;
+}
+
+.rank-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 2px solid;
+  font-size: 16px;
+}
+
+.rank-badge.rank-1 {
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+.rank-badge.rank-2 {
+  box-shadow: 0 4px 12px rgba(192, 192, 192, 0.3);
+}
+
+.rank-badge.rank-3 {
+  box-shadow: 0 4px 12px rgba(205, 127, 50, 0.3);
+}
+
+.rank-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8c9bab;
+  background: #f0f2f5;
+}
+
+/* 题目信息 */
+.hot-question-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hot-question-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s;
+}
+
+.hot-question-link:hover .hot-question-title {
+  color: #1677ff;
+}
+
+.hot-question-title {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.hot-question-title.top-title {
+  font-weight: 600;
+  color: #0d1b2a;
+}
+
+.hot-question-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hot-question-meta .meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.hot-question-meta .meta-item .anticon {
+  font-size: 12px;
+}
+
+/* 热度值 */
+.hot-question-heat {
+  flex-shrink: 0;
+}
+
+.heat-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: #f5f5f5;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8c9bab;
+  transition: all 0.2s;
+}
+
+.heat-badge .anticon {
+  font-size: 12px;
+}
+
+.heat-badge.heat-hot {
+  background: linear-gradient(135deg, #fff5f0 0%, #ffe7db 100%);
+  color: #ff6b35;
+}
+
+.heat-badge.heat-hot .anticon {
+  color: #ff4757;
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 768px) {
+  .hot-questions-card {
+    border-radius: 12px !important;
+  }
+  
+  .hot-questions-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .hot-questions-badge {
+    display: none;
+  }
+  
+  .hot-question-content {
+    gap: 10px;
+  }
+  
+  .hot-question-title {
+    font-size: 13px;
+  }
+  
+  .heat-badge {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+}
+
+/* ==================== 暗色主题适配 ==================== */
+[data-theme="dark"] .hot-questions-card {
+  background: #1f1f1f !important;
+}
+
+[data-theme="dark"] .hot-questions-card .ant-card-head {
+  background: linear-gradient(135deg, #2a1f1f 0%, #2a1f2a 50%, #1f1f2a 100%);
+}
+
+[data-theme="dark"] .hot-questions-title {
+  color: #f0f0f0;
+}
+
+[data-theme="dark"] .hot-question-item {
+  border-bottom-color: #303030 !important;
+}
+
+[data-theme="dark"] .hot-question-item:hover {
+  background: #262626;
+}
+
+[data-theme="dark"] .hot-question-title {
+  color: #d9d9d9;
+}
+
+[data-theme="dark"] .hot-question-title.top-title {
+  color: #f0f0f0;
+}
+
+[data-theme="dark"] .rank-number {
+  background: #303030;
+  color: #8c8c8c;
+}
+
+[data-theme="dark"] .heat-badge {
+  background: #303030;
+  color: #8c8c8c;
+}
+
+[data-theme="dark"] .heat-badge.heat-hot {
+  background: linear-gradient(135deg, #3d2a2a 0%, #4a2f2f 100%);
+}

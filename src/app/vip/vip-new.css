@@ -1,0 +1,239 @@
+.vip-page {
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  padding-bottom: 48px;
+}
+
+.vip-header {
+  background: linear-gradient(120deg, #2b32b2 0%, #1488cc 100%);
+  padding: 60px 24px 120px;
+  text-align: center;
+  color: white;
+  margin-bottom: -60px;
+  border-radius: 0 0 20% 20% / 0 0 20px 20px;
+}
+
+.vip-header h1 {
+  color: white !important;
+  margin-bottom: 16px !important;
+  font-size: 36px;
+}
+
+.vip-header .subtitle {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.vip-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Pricing Card */
+.pricing-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease;
+  border: 1px solid #e8e8e8;
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.pricing-card.recommended {
+  border: 2px solid #f5a623;
+  transform: scale(1.02);
+}
+
+.pricing-card.recommended:hover {
+  transform: scale(1.02) translateY(-5px);
+}
+
+.pricing-header {
+  padding: 32px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.pricing-price {
+  margin: 24px 0;
+}
+
+.currency {
+  font-size: 24px;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.amount {
+  font-size: 48px;
+  font-weight: bold;
+  color: #333;
+  line-height: 1;
+}
+
+.period {
+  font-size: 16px;
+  color: #999;
+  margin-left: 4px;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 16px;
+  margin-top: 8px;
+  display: block;
+}
+
+.pricing-features {
+  padding: 32px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  color: #666;
+  font-size: 15px;
+}
+
+.feature-icon {
+  color: #52c41a;
+  margin-right: 12px;
+  font-size: 18px;
+}
+
+.pricing-footer {
+  padding: 0 32px 32px;
+}
+
+.buy-btn {
+  height: 50px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 25px;
+}
+
+/* Benefits Section */
+.benefits-section {
+  margin-top: 60px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 48px !important;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #1890ff;
+  margin: 16px auto 0;
+  border-radius: 2px;
+}
+
+.benefit-card {
+  background: white;
+  padding: 32px;
+  border-radius: 12px;
+  text-align: center;
+  height: 100%;
+  transition: all 0.3s;
+}
+
+.benefit-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.benefit-icon {
+  font-size: 48px;
+  color: #1890ff;
+  margin-bottom: 24px;
+  background: #e6f7ff;
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 24px;
+}
+
+/* VIP User Styles */
+.vip-status-card {
+  background: linear-gradient(135deg, #1f1f1f 0%, #3a3a3a 100%);
+  color: #eaddca;
+  border-radius: 16px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.vip-status-card::after {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(212, 177, 6, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.vip-badge {
+  background: linear-gradient(90deg, #d4b106 0%, #f5d020 100%);
+  color: #1f1f1f;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #d4b106;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 768px) {
+  .vip-header {
+    padding: 40px 20px 80px;
+  }
+
+  .vip-header h1 {
+    font-size: 28px;
+  }
+
+  .pricing-card.recommended {
+    transform: none;
+  }
+  
+  .pricing-card.recommended:hover {
+    transform: none;
+  }
+}

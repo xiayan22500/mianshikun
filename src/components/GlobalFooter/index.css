@@ -1,8 +1,155 @@
-.global-footer {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    background: #efefef;
-    padding: 16px;
+.global-footer-new {
+  background: #ffffff;
+  color: #4b5563;
+  padding: 48px 0 32px;
+  margin-top: 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 32px;
+}
+
+.footer-brand {
+  flex: 0 0 280px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.5px;
+}
+
+.brand-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #6b7280;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #f3f4f6;
+  border-radius: 50%;
+  color: #4b5563;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.social-links a:hover {
+  background: #1677ff;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.footer-links-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.link-group h4 {
+  color: #111827;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.link-group a {
+  display: block;
+  color: #6b7280;
+  font-size: 13px;
+  margin-bottom: 10px;
+  transition: color 0.2s ease;
+}
+
+.link-group a:hover {
+  color: #111827;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.footer-bottom a {
+  color: #6b7280;
+  transition: color 0.3s ease;
+}
+
+.footer-bottom a:hover {
+  color: #111827;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .footer-main {
+    flex-direction: column;
+    gap: 32px;
+  }
+  
+  .footer-brand {
+    flex: none;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 640px) {
+  .global-footer-new {
+    padding: 40px 0 24px;
+  }
+  
+  .footer-links-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    gap: 12px;
     text-align: center;
+  }
+}
+
+.footer-logo-img {
+  /* 若 logo 偏浅，轻微压暗保证在白底可见；不影响深色主题 */
+  filter: brightness(0.2);
+}
+
+/* 强制覆盖 ProLayout 的默认 Footer 样式（如果有） */
+:global(.ant-layout-footer) {
+  padding: 0 !important;
+  background: transparent !important;
 }

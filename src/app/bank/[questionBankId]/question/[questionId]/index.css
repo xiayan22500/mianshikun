@@ -1,0 +1,35 @@
+#bankQuestionPage {
+    width: 100%;
+}
+
+/* 题库题目详情页面样式 */
+#bankQuestionPage .ant-layout-content {
+    padding: 24px;
+}
+
+/* 评论区域样式 */
+#bankQuestionPage .comment-list {
+    margin-top: 24px;
+    padding: 0 16px;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    #bankQuestionPage .ant-layout-content {
+        padding: 16px;
+    }
+    
+    #bankQuestionPage .comment-list {
+        padding: 0 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    #bankQuestionPage .ant-layout-content {
+        padding: 12px;
+    }
+    
+    #bankQuestionPage .comment-list {
+        padding: 0;
+    }
+}

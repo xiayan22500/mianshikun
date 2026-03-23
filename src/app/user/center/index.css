@@ -1,0 +1,344 @@
+.user-center-container {
+  padding: 24px;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+}
+
+.user-center-header {
+  margin-bottom: 24px;
+}
+
+.user-info-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  height: 100%;
+}
+
+.user-info-card .ant-card {
+  background: transparent !important;
+  border: none !important;
+}
+
+.user-info-card .ant-card-body {
+  background: transparent !important;
+  padding: 32px;
+}
+
+[data-theme="light"] .user-info-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+[data-theme="dark"] .user-info-card {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%) !important;
+}
+
+.user-info-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: white !important;
+}
+
+.user-avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar-section .ant-avatar {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.avatar-edit-btn {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 12px;
+  padding: 4px 8px;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.avatar-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.user-details {
+  flex: 1;
+}
+
+.user-name {
+  color: white !important;
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vip-tag {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.admin-tag {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+  background: #ff4d4f !important;
+  color: white !important;
+  border: 1px solid #ff4d4f !important;
+}
+
+.user-profile {
+  color: rgba(255, 255, 255, 0.9) !important;
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 14px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.meta-label {
+  color: rgba(255, 255, 255, 0.6) !important;
+  font-weight: 500;
+  min-width: 60px;
+}
+
+.meta-value {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 400;
+}
+
+.role-tag {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.vip-expire {
+  color: #ffd700 !important;
+  font-weight: 600;
+}
+
+.user-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.edit-profile-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  backdrop-filter: blur(10px);
+  height: 40px;
+  padding: 0 24px;
+  font-weight: 500;
+}
+
+.edit-profile-btn:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: white !important;
+}
+
+.vip-upgrade-btn {
+  background: linear-gradient(45deg, #ffd700, #ffed4e);
+  border: 1px solid #ffd700;
+  color: #8b4513;
+  font-weight: 600;
+  height: 40px;
+  padding: 0 24px;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+.vip-upgrade-btn:hover {
+  background: linear-gradient(45deg, #ffed4e, #ffd700) !important;
+  border-color: #ffd700 !important;
+  color: #8b4513 !important;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4) !important;
+  transform: translateY(-1px);
+}
+
+.user-center-content {
+  background: var(--bg-color);
+}
+
+.user-tabs .ant-tabs-nav {
+  background: var(--bg-color);
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 0;
+  padding: 0 24px;
+}
+
+.user-tabs .ant-tabs-content-holder {
+  background: var(--bg-color);
+  border-radius: 0 0 8px 8px;
+  padding: 24px;
+}
+
+.user-tabs .ant-tabs-tab {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.user-tabs .ant-tabs-tab-active {
+  color: #1890ff;
+}
+
+.user-tabs .ant-tabs-ink-bar {
+  background: #1890ff;
+}
+
+/* 统计卡片样式 */
+.user-tabs .ant-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--shadow-color);
+  transition: all 0.3s ease;
+  border: 1px solid var(--border-color);
+}
+
+.user-tabs .ant-card:hover {
+  box-shadow: 0 4px 16px var(--shadow-color);
+  transform: translateY(-2px);
+}
+
+.user-tabs .ant-statistic-title {
+  color: var(--text-color);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.user-tabs .ant-statistic-content {
+  color: var(--text-color);
+}
+
+/* 列表样式 */
+.user-tabs .ant-list-item {
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 0;
+}
+
+.user-tabs .ant-list-item:last-child {
+  border-bottom: none;
+}
+
+.user-tabs .ant-list-item-meta-title {
+  color: var(--text-color);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.user-tabs .ant-list-item-meta-description {
+  color: var(--text-color-secondary);
+}
+
+/* 描述列表样式 */
+.user-tabs .ant-descriptions-bordered .ant-descriptions-item-label {
+  background: var(--bg-color-secondary);
+  color: var(--text-color);
+  font-weight: 500;
+  border-color: var(--border-color);
+}
+
+.user-tabs .ant-descriptions-bordered .ant-descriptions-item-content {
+  background: var(--bg-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .user-center-container {
+    padding: 16px;
+  }
+  
+  .user-info-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  
+  .user-details {
+    text-align: center;
+  }
+  
+  .user-name {
+    font-size: 24px;
+    justify-content: center;
+  }
+  
+  .user-meta {
+    align-items: center;
+  }
+  
+  .meta-item {
+    justify-content: center;
+  }
+  
+  .user-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 576px) {
+  .user-info-card .ant-card-body {
+    padding: 20px;
+  }
+  
+  .user-name {
+    font-size: 20px;
+  }
+  
+  .user-profile {
+    font-size: 14px;
+  }
+  
+  .user-tabs .ant-tabs-content-holder {
+    padding: 16px;
+  }
+}
+
+/* 主题适配 */
+
+[data-theme="dark"] .user-tabs .ant-card {
+  background: var(--bg-color);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .user-tabs .ant-tabs-nav {
+  background: var(--bg-color);
+}
+
+[data-theme="dark"] .user-tabs .ant-tabs-content-holder {
+  background: var(--bg-color);
+}

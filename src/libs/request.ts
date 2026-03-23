@@ -1,30 +1,27 @@
-import axios from "axios";
-// 创建 Axios 示例
-const myAxios = axios.create({
+import axios, { AxiosRequestConfig } from "axios";
+
+// 创建 Axios 实例
+const axiosInstance = axios.create({
   baseURL: "http://localhost:8101",
   timeout: 10000,
   withCredentials: true,
 });
-// 创建请求拦截器
-myAxios.interceptors.request.use(
+// 请求拦截器
+axiosInstance.interceptors.request.use(
   function (config) {
-    // 请求执行前执行
     return config;
   },
   function (error) {
-    // 处理请求错误
     return Promise.reject(error);
   },
 );
-// 创建响应拦截器
-myAxios.interceptors.response.use(
-  // 2xx 响应触发
+
+// 响应拦截器
+axiosInstance.interceptors.response.use(
   function (response) {
-    // 处理响应数据
     const { data } = response;
-    // 未登录
+    // 未登录处理
     if (data.code === 40100) {
-      // 不是获取用户信息接口，或者不是登录页面，则跳转到登录页面
       if (
         !response.request.responseURL.includes("user/get/login") &&
         !window.location.pathname.includes("/user/login")
@@ -32,15 +29,25 @@ myAxios.interceptors.response.use(
         window.location.href = `/user/login?redirect=${window.location.href}`;
       }
     } else if (data.code !== 0) {
-      // 其他错误
       throw new Error(data.message ?? "服务器错误");
     }
     return data;
   },
-  // 非 2xx 响应触发
   function (error) {
-    // 处理响应错误
     return Promise.reject(error);
   },
 );
-export default myAxios;
+
+/**
+ * 封装请求方法，返回正确的类型
+ * @param url 请求地址
+ * @param options 请求配置
+ */
+function request<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
+  return axiosInstance({
+    url,
+    ...options,
+  }) as Promise<T>;
+}
+
+export default request;

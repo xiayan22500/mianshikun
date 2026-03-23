@@ -1,6 +1,9 @@
-"use client";
-import "./index.css";
+import HomePageClient from "./home/HomePageClient";
 
-export default function HomePage() {
-  return <div id={"homepage"}>主页</div>;
+/**
+ * 主页
+ * @constructor
+ */
+export default async function HomePage() {
+  return <HomePageClient />;
 }
